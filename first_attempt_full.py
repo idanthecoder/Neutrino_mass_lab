@@ -286,34 +286,7 @@ print(f"1st-Forbidden Unique Endpoint   : {T_max_unique:.2f} keV")
 print(f"Convolved Endpoint Fit T0       : {popt_nl[1]:.2f} +- {perr_nl[1]:.2f} keV (sigma_res = {popt_nl[3]:.2f} keV)")
 print(f"1-sigma Upper Bound on m_nu     : <= {dT_tot:.2f} keV/c^2")
 
-# ==============================================================================
-# 6. גרף 3: השוואה בין גרף קורי רגיל לגרף קורי מתוקן-צורה (2- -> 0+)
-# ==============================================================================
-fig3, axes3 = plt.subplots(1, 2, figsize=(14, 5.5))
-T_line = np.linspace(350, 800, 200)
 
-axes3[0].plot(T_tl[200:2650], K_tl[200:2650], 'k.', ms=1.5, alpha=0.6, label='Data (Allowed Kurie)')
-axes3[0].plot(T_line, np.polyval(popt_kurie, T_line), 'r-', lw=2, label=f'Linear Fit ($T_{{max}}$ = {T_max:.1f} keV)')
-axes3[0].set_xlim(100, 850)
-axes3[0].set_ylim(0, np.max(K_tl[300:2400])*1.15)
-axes3[0].set_xlabel('Electron Kinetic Energy $T_e$ [keV]')
-axes3[0].set_ylabel('$K(T_e) = \\sqrt{N / (F \\cdot p \\cdot E)}$')
-axes3[0].set_title('Standard Kurie Plot ($^{204}$Tl, Gain=44)')
-axes3[0].legend()
-axes3[0].grid(True, alpha=0.3)
-
-axes3[1].plot(T_tl[200:2650], K_unique[200:2650], 'k.', ms=1.5, alpha=0.6, label='Data (1st-Forbidden Unique $S_1$)')
-axes3[1].plot(T_line, np.polyval(popt_unique, T_line), 'b-', lw=2, label=f'Linear Fit ($T_{{max}}$ = {T_max_unique:.1f} keV)')
-axes3[1].set_xlim(100, 850)
-axes3[1].set_ylim(0, np.max(K_unique[300:2400])*1.15)
-axes3[1].set_xlabel('Electron Kinetic Energy $T_e$ [keV]')
-axes3[1].set_ylabel('$K_{unique}(T_e) = \\sqrt{N / (F \\cdot p \\cdot E \\cdot S_1)}$')
-axes3[1].set_title('Shape-Corrected Kurie Plot ($^{204}$Tl, $2^- \\to 0^+$)')
-axes3[1].legend()
-axes3[1].grid(True, alpha=0.3)
-
-plt.tight_layout()
-plt.savefig('kurie_comparison.png', dpi=150)
 
 # ==============================================================================
 # 7. גרף 4: לוח 4 הגרפים המסכם של הניסוי (neutrino_lab_full_analysis.png)
@@ -341,31 +314,6 @@ axes4[0, 1].set_ylabel('Photon Energy [keV]')
 axes4[0, 1].legend()
 axes4[0, 1].grid(True, alpha=0.3)
 
-# פאנל 3: ספקטרום האנרגיה של Tl-204
-axes4[1, 0].plot(T_tl[180:2900], N_net[180:2900], 'k-', lw=0.8, label='Tl-204 Net Spectrum (Gain 44)')
-axes4[1, 0].axvline(T_max, color='r', ls='--', lw=1.5, label=f'Extracted $T_{{max}}$ = {T_max:.1f} keV')
-axes4[1, 0].axvline(763.7, color='g', ls=':', lw=1.5, label='Literature $Q_\\beta$ = 763.7 keV')
-axes4[1, 0].set_title('3. Calibrated $^{204}$Tl $\\beta^-$ Energy Spectrum')
-axes4[1, 0].set_xlabel('Electron Kinetic Energy $T_e$ [keV]')
-axes4[1, 0].set_ylabel('Net Counts / Channel')
-axes4[1, 0].legend()
-axes4[1, 0].grid(True, alpha=0.3)
-
-# פאנל 4: גרף קורי וחילוץ אנרגיית הקצה
-axes4[1, 1].plot(T_tl[200:2600], K_tl[200:2600], 'k.', ms=1.8, alpha=0.6, label='Kurie Data $K(T_e)$')
-T_line4 = np.linspace(360, 790, 200)
-axes4[1, 1].plot(T_line4, np.polyval(popt_kurie, T_line4), 'r-', lw=2, label=f'Linear Fit ($T_{{max}}$ = {T_max:.1f} ± {dT_tot:.1f} keV)')
-axes4[1, 1].axvspan(400, 720, color='yellow', alpha=0.15, label='Linear Fit Window [400–720 keV]')
-axes4[1, 1].set_xlim(150, 850)
-axes4[1, 1].set_ylim(0, np.max(K_tl[300:2400])*1.15)
-axes4[1, 1].set_title('4. $^{204}$Tl Kurie Plot & Endpoint Extraction')
-axes4[1, 1].set_xlabel('Electron Kinetic Energy $T_e$ [keV]')
-axes4[1, 1].set_ylabel('$K(T_e) = \\sqrt{N / (F \\cdot p \\cdot E)}$')
-axes4[1, 1].legend()
-axes4[1, 1].grid(True, alpha=0.3)
-
-plt.tight_layout()
-plt.savefig('neutrino_lab_full_analysis.png', dpi=150)
 
 # הצגת כל הגרפים על המסך ב-VSCode
 plt.show()
